@@ -1,0 +1,55 @@
+plugins {
+    id 'application'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    implementation files('libs/jscheme.jar')
+    runtimeOnly 'org.apache.derby:derby:10.14.2.0'
+
+    testImplementation 'junit:junit:4.13.2'
+}
+
+sourceSets {
+    main {
+        java.srcDirs = ['src']
+    }
+    test {
+        java.srcDirs = ['test']
+    }
+}
+
+java {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+}
+
+application {
+    mainClass = 'org.vermin.mudlib.Main'
+}
+
+def gameDataDir = providers.gradleProperty('gameDir').map { file(it) }.getOrElse(projectDir)
+
+tasks.named('run', JavaExec) {
+    workingDir = gameDataDir
+    if (args.empty) {
+        args 'config'
+    }
+}
+
+tasks.register('bootstrapDatabase', JavaExec) {
+    group = 'application'
+    description = 'Create the initial game database schema; use only for a new database.'
+    classpath = sourceSets.main.runtimeClasspath
+    mainClass = 'org.vermin.driver.BootstrapDatabase'
+    workingDir = gameDataDir
+    args 'org.apache.derby.jdbc.EmbeddedDriver',
+            providers.gradleProperty('dbUrl').getOrElse('jdbc:derby:database;create=true')
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.encoding = 'windows-1252'
+}

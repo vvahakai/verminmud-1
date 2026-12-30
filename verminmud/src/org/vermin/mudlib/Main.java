@@ -142,7 +142,6 @@ public class Main {
         
         if(!testMode) {
         	d.addConnectionListener(new ConnectionListener(d, port, 5));
-        	d.addConnectionListener(new org.vermin.wicca.web.ConnectionListener(8069));
         }
         loadFactories(d);
         

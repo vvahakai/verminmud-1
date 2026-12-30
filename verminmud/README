@@ -1,15 +1,47 @@
 
-Vermin MUD:
+Vermin MUD
+==========
 
-== Initialization ==
-Run: org.vermin.driver.BootstrapDatabase <driverclass> <jdbcurl> to create database
-tables.
-Example: java -cp build:derby.jar org.vermin.driver.BootstrapDatabase org.apache.derby.jdbc.EmbeddedDriver "jdbc:derby:database;create=true"
+Requirements
+------------
 
-== Running the game ==
-Run the main class org.vermin.mudlib.Main with the config file name as parameter.
-Example: java -cp build:derby.jar:libs/jscheme.jar org.vermin.mudlib.Main config
+- JDK 8 (newer JDKs are not yet verified)
+- The game data under `objects/`
 
-== Logging in ==
-Telnet to the port configured in config and use 'n' command to create a new character.
+Use a current JDK 8 update for dependency downloads; older trust stores may not
+recognize Maven Central's certificates.
+The wrapper is pinned to Gradle 8.14.4; Gradle 9 requires JDK 17 or newer, so
+upgrading the build runtime is a separate follow-up.
+
+Build and tests
+---------------
+
+Use the Gradle wrapper from this directory:
+
+    gradlew.bat test
+
+On Linux or macOS, use `./gradlew test`.
+
+First-time database setup
+-------------------------
+
+Only for a new, empty database, create the initial schema with:
+
+    gradlew.bat bootstrapDatabase
+
+The default database URL is `jdbc:derby:database;create=true`. To initialize a
+different new database, pass `"-PdbUrl=jdbc:derby:path;create=true"`. Do not
+run this command against an existing game database.
+
+Running the game
+----------------
+
+    gradlew.bat run --args=config
+
+By default, the process uses this directory as its working directory. To run
+against a separate copy of the game data, pass `-PgameDir=path`. Connect with a
+telnet client to the port in `config` and use the `n` command to create a
+character.
+
+The legacy browser client depended on a Java applet and is no longer supported.
 
