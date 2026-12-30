@@ -1,2 +1,7 @@
 /.gradle/
 /build/
+/database/
+/.classpath
+/.project
+/.settings/
+/objects/plaque-data
