@@ -1,7 +1,10 @@
 /.gradle/
 /build/
 /database/
+/bug-reports/
+/feature-requests/
 /.classpath
 /.project
 /.settings/
 /objects/plaque-data
+/objects/plaque-data.backup

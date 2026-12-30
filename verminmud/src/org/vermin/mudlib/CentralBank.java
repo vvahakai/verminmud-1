@@ -71,7 +71,7 @@ public class CentralBank {
 		public DefaultMoneyImpl getValue() {
 			return new DefaultMoneyImpl(fetchAccountValue(playerID)) {
 				private void store() {
-					updateAccount(playerID, getDescription());
+					updateAccount(playerID, isEmpty() ? "" : getDescription());
 				}
 				@Override
 				public void substractValue(long value) {

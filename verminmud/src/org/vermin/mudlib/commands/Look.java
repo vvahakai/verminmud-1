@@ -53,27 +53,25 @@ public class Look extends RegexCommand {
 			}
 		
 			Iterator en = currentRoom.findByType(Types.EXIT);
-		
-			boolean first = true;
+			List<Exit> obviousExits = new ArrayList<>();
 			while(en.hasNext()) {
 				Exit e = (Exit) en.next();
 				if(!e.isObvious(who, currentRoom.getId()))
 					continue;
-				if(first) {
-					if(moved && !verbose) sb.append("(");
-					else sb.append("The obvious exits are: ");
-					first = false;
-				} else {
-					if(en.hasNext() || (moved && !verbose)) {
-						sb.append(", ");
-					} else {
-						sb.append(" and ");
-					}
-				}
-			
-				sb.append("&B2;"+e.getDirection(currentRoom.getId())+"&21;");
+				obviousExits.add(e);
 			}
-			if(!first) {
+			obviousExits = ExitOrdering.ordered(obviousExits, currentRoom.getId());
+			if(!obviousExits.isEmpty()) {
+				if(moved && !verbose) sb.append("(");
+				else sb.append("The obvious exits are: ");
+
+				for(int i = 0; i < obviousExits.size(); i++) {
+					if(i > 0) {
+						sb.append(i == obviousExits.size() - 1 ? " and " : ", ");
+					}
+					sb.append("&B2;"+obviousExits.get(i).getDirection(currentRoom.getId())+"&21;");
+				}
+
 				if(moved && !verbose)
 					sb.append(")\n");
 				else
@@ -95,8 +93,7 @@ public class Look extends RegexCommand {
 			}
 		
 			en = currentRoom.findByType(Types.ITEM);
-		
-			first = true;
+			boolean first = true;
 			if(!currentRoom.getMoney().isEmpty()) {
                 sb.append(currentRoom.getMoney().getDescription());
                 first = false;

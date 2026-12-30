@@ -818,9 +818,10 @@ public class DefaultPlayerImpl extends DefaultLivingImpl implements Player, Clie
 		
 		boolean first = true;
 		
-        if(!getMoney().isEmpty()) {
+        Money carriedMoney = getMoney();
+        if(!carriedMoney.isEmpty()) {
             sb.append("&B8;");
-            sb.append(getMoney().getDescription());
+            sb.append(formatInventoryMoney(carriedMoney));
             sb.append("&;\n");
             first = false;
         }
@@ -846,6 +847,16 @@ public class DefaultPlayerImpl extends DefaultLivingImpl implements Player, Clie
 		if(first) sb.append("You aren't carrying anything.");
 		
 		co.put(sb.toString());
+	}
+
+	static String formatInventoryMoney(Money money) {
+		long copperValue = money.getValueAs(Money.Coin.COPPER);
+		long fractionalTin = money.getValue() % Money.Coin.COPPER.getValue();
+		String copperAmount = Long.toString(copperValue);
+		if(fractionalTin != 0) {
+			copperAmount += "." + (fractionalTin < 10 ? "0" : "") + fractionalTin;
+		}
+		return money.getDescription() + " (" + copperAmount + " copper total)";
 	}
 	
 	/* Wield an item */

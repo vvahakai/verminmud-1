@@ -2,13 +2,15 @@ Help is available for the following commands:
 
 ask                   loot
 battlestyle           look
-date                  party
-drink                 quests
-eat                   report
-equip                 scan
-exits                 stop
-friends               tell
-get                   throw
-guilds                weather
+bug                   party
+date                  quests
+drink                 report
+eat                   scan
+equip                 stop
+exits                 tell
+feature               throw
+friends               weather
+get
+guilds
 help
 

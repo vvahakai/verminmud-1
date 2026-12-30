@@ -1,0 +1,14 @@
+Bug reports
+-----------
+
+Report a problem with:
+  bug <description>
+
+You can add a visible creature and/or an item as context:
+  bug target <creature> -- <description>
+  bug item <item name> -- <description>
+  bug target <creature> item <item name> -- <description>
+
+The creature must be in the room. The item can be in your inventory or
+in the room. Reports are saved under bug-reports/ in the server's data
+directory for the game administrators to review.

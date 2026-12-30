@@ -21,6 +21,8 @@ public class DefaultMoneyImpl implements Money {
 			return;
 		
 		money = money.trim();
+		if(money.equalsIgnoreCase("An empty pile of coins"))
+			return;
 		if(money.endsWith("coins"))
 			money = money.substring(0, money.length()-5);
 		
