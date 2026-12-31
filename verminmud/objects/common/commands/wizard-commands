@@ -9,5 +9,6 @@
  "unload": (singleton "org.vermin.mudlib.commands.Editing")
 
  "shutdown": (object "org.vermin.mudlib.commands.Shutdown")
+ "debug-reload": (object "org.vermin.mudlib.commands.DebugReloadCommand")
  "go": (object "org.vermin.mudlib.commands.Go")
 }

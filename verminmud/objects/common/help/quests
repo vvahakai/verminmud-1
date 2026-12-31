@@ -12,3 +12,6 @@ Shows more information about the specified quest, and the current objectives for
 
 quests abandon <number>
 Abandons the specified quest.
+
+Completing a quest grants 10,000 experience and coins worth 500 copper per
+difficulty level.

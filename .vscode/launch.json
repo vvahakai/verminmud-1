@@ -1,0 +1,15 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "type": "java",
+      "name": "VerminMUD (Hot Code Replace)",
+      "request": "launch",
+      "mainClass": "org.vermin.mudlib.Main",
+      "projectName": "verminmud",
+      "args": "config",
+      "cwd": "${workspaceFolder}/verminmud",
+      "console": "integratedTerminal"
+    }
+  ]
+}

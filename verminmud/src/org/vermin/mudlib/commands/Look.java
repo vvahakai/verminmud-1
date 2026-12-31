@@ -87,7 +87,7 @@ public class Look extends RegexCommand {
 					String[] map = mapper.getSmallMap(currentRoom.getId()).split("\n");
 					String[] desc = sb.toString().split("\n");
 					sb = new StringBuffer();
-					for(String line : Print.columnize(map, 6, desc, 63))
+					for(String line : Print.columnize(map, 10, desc, 59))
 						who.notice(line);
 				}
 			}

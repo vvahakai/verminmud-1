@@ -28,6 +28,12 @@ public interface Quest {
 	 * @return  the briefing of this quest
 	 */
 	public String getDescription();
+
+	/**
+	 * Returns this quest's positive difficulty level. Difficulty 1 is the
+	 * baseline reward level.
+	 */
+	public int getDifficulty();
 	
     /**
      * Start the given quest.
@@ -49,8 +55,8 @@ public interface Quest {
 	public void abandonQuest(Player who);
     
     /***
-     * Complete the quest. This removes quest related
-     * objects from the player.
+     * Complete the quest, remove quest-related objects, and grant the
+     * difficulty-scaled completion reward.
      * 
      * @param who the player who completed the quest
      */

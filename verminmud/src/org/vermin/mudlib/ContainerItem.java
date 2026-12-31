@@ -90,7 +90,7 @@ public class ContainerItem extends DefaultItemImpl implements Container, Purse {
 		Matcher m = Container.INDEXED_CONTAINER_ACCESS.matcher(name);
 		
 		if(m.matches()) {
-			findByName(m.group(1), Integer.parseInt(m.group(2)));
+			return findByName(m.group(1), Integer.parseInt(m.group(2)));
 		}
 		
 		for(int i=0; i<items.size(); i++) {
@@ -118,7 +118,7 @@ public class ContainerItem extends DefaultItemImpl implements Container, Purse {
 		Matcher m = Container.INDEXED_CONTAINER_ACCESS.matcher(name);
 		
 		if(m.matches()) {
-			findByNameAndType(m.group(1), Integer.parseInt(m.group(2)), type);
+			return findByNameAndType(m.group(1), Integer.parseInt(m.group(2)), type);
 		}		
 		
 		if(type != Types.ITEM)

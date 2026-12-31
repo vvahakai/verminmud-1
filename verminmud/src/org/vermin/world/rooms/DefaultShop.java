@@ -380,10 +380,18 @@ public class DefaultShop extends DefaultRoomImpl
 	//returns the item if it was sold, notice that caller must make sure that the item is removed from living's inventory!
 	private Item sellItem(Living who, Item eq)
 	{
-		if(eq != null && eq.isVisible() && eq.tryDrop(who,this))
+		if(eq != null && eq.isVisible())
 		{
+			if(!checkType(eq))
+			{
+				who.notice("This shop doesn't buy that.");
+				return null;
+			}
+			if(!eq.tryDrop(who,this))
+				return null;
+
 	        long cost = calculateCost(eq) / 2;
-			if(cost > 0 && checkType(eq))
+			if(cost > 0)
 			{
 				Money cash = who.getMoney();
 				cash.addValue(cost);
@@ -394,7 +402,7 @@ public class DefaultShop extends DefaultRoomImpl
 			else
 			{
 				who.notice("Your "+ eq.getDescription() +" is worthless.");
-			}		
+			}
 		}
 		return null;
 	//	who.notice("Sell what?");

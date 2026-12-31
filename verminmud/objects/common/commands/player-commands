@@ -68,6 +68,7 @@
  "drop": (object "org.vermin.world.commands.GetCommand")
 
  "eq": (object "org.vermin.world.commands.EqCommand")
+ "eqnumber": (object "org.vermin.world.commands.EqNumberCommand")
 
  "finger": (object "org.vermin.mudlib.commands.FingerCommand")
 
@@ -108,6 +109,9 @@
  "eval": (object "org.vermin.mudlib.commands.Eval") 
  "plan": (object "org.vermin.mudlib.commands.Plan") 
  "weather": (object "org.vermin.mudlib.commands.WeatherCommand") 
+ "whereami": (object "org.vermin.mudlib.commands.WhereAmICommand")
+ "slots": (object "org.vermin.mudlib.commands.SlotsCommand")
+ "travel": (object "org.vermin.mudlib.commands.TravelCommand")
  "stats": (object "org.vermin.mudlib.commands.Stats") 
  "guilds": (object "org.vermin.world.commands.GuildsCommand")
  "order": (object "org.vermin.mudlib.minion.OrderCommand")

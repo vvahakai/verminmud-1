@@ -1,0 +1,10 @@
+Help on: travel
+
+Use "travel <direction>" to follow an outerworld road from your current
+location. The command follows road bends and continues through crossings
+when there is only one forward road. It stops at a branch or at the end
+of the road. It stays on your current map layer and treats bridges as
+part of the road.
+
+Directions may be abbreviated (for example, "travel ne") or written in
+full (for example, "travel northeast").

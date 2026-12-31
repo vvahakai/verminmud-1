@@ -12,6 +12,7 @@ import java.util.regex.Pattern;
 
 import org.vermin.driver.*;
 import org.vermin.driver.Queue;
+import org.vermin.mudlib.commands.Report;
 import org.vermin.util.Pair;
 
 /**
@@ -140,12 +141,17 @@ public class DefaultRoomImpl extends DefaultObjectImpl implements Room {
 		
 		if(queue == Tick.BATTLE) {
 			int ticks = 0;
+			ArrayList<DefaultPlayerImpl> roundStatusPlayers = new ArrayList<>();
 			
 			/* Roll for initiative */
 			// Dice(mental con + physical dex)... largest value goes first
 			ArrayList<Pair<Living,Integer>> iniative = new ArrayList<Pair<Living, Integer>>();
 			
 			for(Living l : living) {
+				if(l instanceof DefaultPlayerImpl && l.inBattle()
+						&& "on".equals(((DefaultPlayerImpl) l).getPreference("showrounds"))) {
+					roundStatusPlayers.add((DefaultPlayerImpl) l);
+				}
 				l.onBattleTick(l);
 				iniative.add(new Pair<Living, Integer>(l, Dice.random(l.getMentalConstitution()+l.getPhysicalDexterity())));
 			}
@@ -165,6 +171,9 @@ public class DefaultRoomImpl extends DefaultObjectImpl implements Room {
 				// if(hasPlayers) World.log("Room "+getId()+" ticking "+p.first.getName()+" with iniative "+p.second);
 				p.first.tick(queue);
 				ticks++;
+			}
+			for(DefaultPlayerImpl player : roundStatusPlayers) {
+				player.notice(Report.makeReportNotice(player));
 			}
 			// if(hasPlayers) World.log("Room "+getId()+" ticked "+ticks+" living(s).");
 			return ticks > 0; // If we ticked someone, keep ticking

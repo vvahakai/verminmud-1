@@ -7,6 +7,7 @@ import org.vermin.mudlib.DefaultPersistentImpl;
 import org.vermin.mudlib.Exit;
 import org.vermin.mudlib.Item;
 import org.vermin.mudlib.Living;
+import org.vermin.mudlib.Money;
 import org.vermin.mudlib.Player;
 import org.vermin.mudlib.Skill;
 import org.vermin.mudlib.World;
@@ -15,6 +16,9 @@ import org.vermin.mudlib.behaviour.BehaviourAdapter;
 import static org.vermin.util.Functional.*;
 
 public class DefaultQuestImpl extends DefaultPersistentImpl implements Quest {
+
+	private static final long BASE_EXPERIENCE_REWARD = 10_000L;
+	private static final long BASE_COPPER_REWARD = 500L;
 
 	public static class QuestInfo {
 		public Journal journal;
@@ -27,6 +31,7 @@ public class DefaultQuestImpl extends DefaultPersistentImpl implements Quest {
 	
 	protected String title;
 	protected String description;
+	protected int difficulty = 1;
 	
 	
 	
@@ -36,6 +41,19 @@ public class DefaultQuestImpl extends DefaultPersistentImpl implements Quest {
 
 	public String getDescription() {
 		return description;
+	}
+
+	@Override
+	public int getDifficulty() {
+		if(difficulty < 1)
+			throw new IllegalStateException("Quest difficulty must be at least 1.");
+		return difficulty;
+	}
+
+	public void setDifficulty(int difficulty) {
+		if(difficulty < 1)
+			throw new IllegalArgumentException("Quest difficulty must be at least 1.");
+		this.difficulty = difficulty;
 	}
 
 	public Journal getJournal(Living who) {
@@ -64,7 +82,19 @@ public class DefaultQuestImpl extends DefaultPersistentImpl implements Quest {
 	}
 	
 	public void completeQuest(Player who) {
+		if(who.findBehaviour(thisQuest()) == null)
+			return;
+
+		int questDifficulty = getDifficulty();
+		long experienceReward = BASE_EXPERIENCE_REWARD * questDifficulty;
+		long copperReward = BASE_COPPER_REWARD * questDifficulty;
+		long currencyValue = copperReward * Money.Coin.COPPER.getValue();
+
 		who.removeBehaviour(thisQuest());
+		who.addExperience(experienceReward);
+		who.getMoney().addValue(currencyValue);
+		who.notice("Completing "+getTitle()+" earns you "+experienceReward+
+				" experience and coins worth "+copperReward+" copper.");
 	}
 	protected Journal makeJournal(Player who) {
 		return new DefaultJournalImpl(getTitle());

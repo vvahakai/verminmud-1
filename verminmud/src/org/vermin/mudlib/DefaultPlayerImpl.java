@@ -887,6 +887,24 @@ public class DefaultPlayerImpl extends DefaultLivingImpl implements Player, Clie
 	}
 
 	protected boolean unwield(String what) {
+		Matcher indexedHandle = Container.INDEXED_CONTAINER_ACCESS.matcher(what);
+		if(indexedHandle.matches()) {
+			MObject item = findByNameAndType(what, Types.ITEM);
+			if(item instanceof Wieldable) {
+				Wieldable weapon = (Wieldable) item;
+				for(Wieldable equipped : getWieldedItems(false)) {
+					if(equipped == weapon) {
+						if(unwield(weapon)) {
+							getRoom().unwield(this, weapon);
+						}
+						return true;
+					}
+				}
+			}
+			notice("Unwield what?");
+			return false;
+		}
+
 		Wieldable[] w = getWieldedItems(true);
 		for(int i=0; i<w.length; i++) {
 			if(w[i].isAlias(what)) {
@@ -934,6 +952,22 @@ public class DefaultPlayerImpl extends DefaultLivingImpl implements Player, Clie
 	protected boolean unwear(String what) {
 		boolean success = false;
 		Wearable[] w = getWornItems();
+		Matcher indexedHandle = Container.INDEXED_CONTAINER_ACCESS.matcher(what);
+		if(indexedHandle.matches()) {
+			MObject item = findByNameAndType(what, Types.ITEM);
+			if(item instanceof Wearable) {
+				Wearable armour = (Wearable) item;
+				for(Wearable equipped : w) {
+					if(equipped == armour) {
+						unwear(armour);
+						return true;
+					}
+				}
+			}
+			notice("Unwear what?");
+			return false;
+		}
+
 		for(int i=0; i<w.length; i++) {
 			if(w[i] != null) {
 				if(w[i].isAlias(what)) {
@@ -1516,10 +1550,10 @@ public class DefaultPlayerImpl extends DefaultLivingImpl implements Player, Clie
 		   preferences.containsKey("showrounds") &&
 		   preferences.get("showrounds").equals("on")) {
 			notice("&8;<>--|&; &4;NEW ROUND&; &8;|--<>&;");
-			super.onBattleTick(who);	
 		}
-		
+		super.onBattleTick(who);
 	}
+
 	public void clearUsedStatPoints() {
 		usedStatPoints = new EnumMap(Stat.class);
 	}

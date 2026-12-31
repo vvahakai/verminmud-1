@@ -55,6 +55,7 @@ public class OutworldLoader implements Loader {
 	public static final int SPECIAL_ROOM = '.';
 
 	protected Mapper mapper = null;
+	private RoadNetwork roadNetwork;
 	
 	/* Room factory */
 	protected OutworldRoomFactory orf;
@@ -98,6 +99,7 @@ public class OutworldLoader implements Loader {
 		this.origoY = origoY;
 		
 		createMapper();
+		roadNetwork = new RoadNetwork(source);
 		
 		buildSpecialThings(new File(path, specials));
 		
@@ -108,6 +110,14 @@ public class OutworldLoader implements Loader {
 		this.orf = orf;
 		this.source = source;
 		createMapper();
+		roadNetwork = new RoadNetwork(source);
+	}
+
+	public synchronized RoadNetwork getRoadNetwork() {
+		if(roadNetwork == null) {
+			roadNetwork = new RoadNetwork(source);
+		}
+		return roadNetwork;
 	}
 	
 	public void loadSpawningRules(String ruleDirectory) {
@@ -258,7 +268,7 @@ public class OutworldLoader implements Loader {
 							source.getHeight() < 21 ? source.getHeight() : 21, room);
 				}
 				public String getSmallMap(String room) {
-					return render(5, 5, room);
+					return render(9, 9, room);
 				}
 
 				private String render(int xsize, int ysize, String room) {

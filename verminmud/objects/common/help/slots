@@ -1,0 +1,4 @@
+Help on: slots
+
+Lists each equipment slot you have and whether it is free or occupied.
+Use 'eq' to see your equipment and 'eq free' to list free slots.

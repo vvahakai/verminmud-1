@@ -59,6 +59,15 @@ public class Commander {
     }
     public static void loadCommandDefinitions() {
         World.unload("common/commands/player-commands");
-        getInstance().commands = (Map<String, Command>) World.get("common/commands/player-commands");
+        World.unload("common/commands/wizard-commands");
+
+        Object loadedPlayerCommands = World.get("common/commands/player-commands");
+        Object loadedWizardCommands = World.get("common/commands/wizard-commands");
+        if(!(loadedPlayerCommands instanceof Map) || !(loadedWizardCommands instanceof Map)) {
+            throw new IllegalStateException("Player or wizard command definitions did not load as maps.");
+        }
+
+        _playerInstance.commands = (Map<String, Command>) loadedPlayerCommands;
+        _wizardInstance.commands = (Map<String, Command>) loadedWizardCommands;
     }
 }

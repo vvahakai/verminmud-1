@@ -389,6 +389,8 @@ public class ArmourFactory implements Factory
 		armour.addAlias(shortDesc);
 		armour.addAlias(shortDescAlias);
 		armour.addAlias(method.name);
+		if(type.name.equals("full helm"))
+			armour.addAlias("helm");
 		armour.setMaterial(mat.getName());
 		armour.setSlots(slots);
 		armour.setSizeScale(sizeScale);

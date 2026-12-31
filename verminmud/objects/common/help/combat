@@ -11,8 +11,9 @@ the command 'scan' while in battle.
 
 If you have trouble following the battle messages,
 try turning the round markers with the command
-'set showrounds on'. For other helpful settings
-see 'help settings'.
+'set showrounds on'. This displays a marker at the start of each round
+and your hitpoints and spellpoints after that round's combat. For other
+helpful settings see 'help settings'.
 
 There are many guilds in Vermin which can train you
 to become a better fighter. See 'help guilds'.

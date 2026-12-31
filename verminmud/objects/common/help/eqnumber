@@ -1,0 +1,13 @@
+Help on: eqnumber
+
+Usage:
+
+eqnumber <handle>
+
+Shows matching items in your inventory and equipment with their numbered
+handles. If none are there, shows matching items on the ground.
+
+Example:
+
+eqnumber gauntlet
+Use "gauntlet 1" or "gauntlet 2" to refer to a specific matching item.

@@ -69,7 +69,6 @@ public class IMFMasterBehaviour extends BehaviourAdapter {
 			};
 			
 			((Player) who).addAvailableTitle("Mercenary");
-			// TODO: perhaps reward the player?
 			
 		}
 	}

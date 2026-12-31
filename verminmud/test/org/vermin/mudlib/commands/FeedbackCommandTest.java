@@ -85,6 +85,7 @@ public class FeedbackCommandTest {
 		assertEquals(directory, reportFile.getParent());
 		assertTrue(reportFile.getFileName().toString().startsWith("feature-"));
 		assertTrue(contents.contains("Type: feature request\n"));
+		assertTrue(contents.contains("Status: Open\n"));
 		assertTrue(contents.contains("Player: Aenarion\n"));
 		assertTrue(contents.contains("Room: The Old Road (ID: room-42)\n"));
 		assertTrue(contents.contains("Add a map marker for discovered locations."));

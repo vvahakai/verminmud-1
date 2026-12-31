@@ -17,8 +17,8 @@
    | idleprompt | on / off | Whether to display the prompt     |
    |            |          | when idle (ie. every tick).       |
    |------------+----------+-----------------------------------|
-   | showrounds | on / off | Whether to display notification   |
-   |            |          | when a new battle round begins.   |
+   | showrounds | on / off | Whether to show round marker and   |
+   |            |          | current HP/SP each battle round.   |
    |------------+----------+-----------------------------------|
    | showexp    | on / off | Whether to display exp gains.     |
    |------------+----------+-----------------------------------|

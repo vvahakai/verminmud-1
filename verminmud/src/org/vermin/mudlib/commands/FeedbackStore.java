@@ -27,6 +27,7 @@ final class FeedbackStore {
 		Path reportFile = directory.resolve(fileName);
 		String contents = "Report ID: " + reportId + "\n"
 				+ "Type: " + field(reportType) + "\n"
+				+ "Status: Open\n"
 				+ "Submitted (UTC): " + submittedAt + "\n"
 				+ "Player: " + field(player) + "\n"
 				+ "Room: " + field(roomName) + " (ID: " + field(roomId) + ")\n"

@@ -10,7 +10,10 @@ equip                 stop
 exits                 tell
 feature               throw
 friends               weather
+whereami
+slots
 get
 guilds
 help
+travel
 

@@ -77,6 +77,10 @@ public class OutworldRoom extends DefaultRoomImpl
 	public TerrainType getTerrainType() {
 		return terrain;
 	}
+	public char getMapSymbol() {
+		int layer = OutworldLoader.parsePosition(getId())[2];
+		return (char) loader.getType(mapX, mapY, layer)[0];
+	}
 	public String getLocation() {
 		return location;
 	}

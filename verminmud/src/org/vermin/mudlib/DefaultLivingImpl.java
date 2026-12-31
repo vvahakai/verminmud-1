@@ -1295,7 +1295,7 @@ public class DefaultLivingImpl extends DefaultObjectImpl implements Living {
         Matcher m = Container.INDEXED_CONTAINER_ACCESS.matcher(name);
         
         if(m.matches()) {
-            findByNameAndType(m.group(1), Integer.parseInt(m.group(2)), type);
+            return findByNameAndType(m.group(1), Integer.parseInt(m.group(2)), type);
         }
         
         if(type == Types.ITEM) {
@@ -1324,16 +1324,18 @@ public class DefaultLivingImpl extends DefaultObjectImpl implements Living {
     public MObject findByNameAndType(String name, int index, Types type) {
         int originalIndex = index;
         if(type == Types.ITEM) {
+            HashSet<MObject> seenItems = new HashSet<MObject>();
             for(int i=0; i<inventory.size(); i++) {
-                if(((MObject) inventory.get(i)).isAlias(name)) {
+                MObject item = inventory.get(i);
+                if(seenItems.add(item) && item.isAlias(name)) {
                     if(index == 1) {
-                        return (MObject) inventory.get(i);
+                        return item;
                     }
                     index--;
                 }
             }
             for(Wieldable weapon : getWieldedItems(false)) {
-                if(weapon != null && weapon.isAlias(name)) {
+                if(weapon != null && seenItems.add(weapon) && weapon.isAlias(name)) {
                     if(index == 1) {					
                         return weapon;
                     }
@@ -1341,7 +1343,7 @@ public class DefaultLivingImpl extends DefaultObjectImpl implements Living {
                 }
             }
             for(Wearable armour : getWornItems()) {
-                if(armour != null && armour.isAlias(name)) {
+                if(armour != null && seenItems.add(armour) && armour.isAlias(name)) {
                     if(index == 1) {
                         return armour;
                     }

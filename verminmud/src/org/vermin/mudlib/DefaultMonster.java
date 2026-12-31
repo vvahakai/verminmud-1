@@ -21,6 +21,20 @@ public class DefaultMonster extends DefaultLivingImpl {
 	protected transient SkillObject skillObject;
 	protected long experienceWorth;
 	protected Object raceOption;
+
+	private static final double PIGEON_SCORE = 122.0;
+	private static final double PIGEON_EXPERIENCE = 500.0;
+	private static final double BEAR_SCORE = 1970.0;
+	private static final double BEAR_EXPERIENCE = 25000.0;
+	private static final double POWER_GOLEM_SCORE = 28155.0;
+	private static final double POWER_GOLEM_EXPERIENCE = 500000.0;
+	private static final double MAX_EXPERIENCE = 1500000.0;
+	private static final double LOW_EXPONENT =
+			Math.log(BEAR_EXPERIENCE / PIGEON_EXPERIENCE)
+					/ Math.log(BEAR_SCORE / PIGEON_SCORE);
+	private static final double HIGH_EXPONENT =
+			Math.log(POWER_GOLEM_EXPERIENCE / BEAR_EXPERIENCE)
+					/ Math.log(POWER_GOLEM_SCORE / BEAR_SCORE);
 		
 	public DefaultMonster() { 
 		super();
@@ -75,7 +89,6 @@ public class DefaultMonster extends DefaultLivingImpl {
 	}
 	
 	public long getExperienceWorth() {
-		double tuneFactor = 2.5;
 		HashMap<String, SkillObject.SkillEntry> availableSkills = getSkillObject().getSkills();
 		
 		int skillBonus = 0;
@@ -84,7 +97,7 @@ public class DefaultMonster extends DefaultLivingImpl {
 			skillBonus += skillPercent;
 		}
 
-		long exp = (long) ((( physicalStr * 4 )
+		long score = (long) (( physicalStr * 4 )
 				+ ( physicalDex * 4 )
 				+ ( physicalCon * 6 )
 				+ getMaxHp()
@@ -103,39 +116,40 @@ public class DefaultMonster extends DefaultLivingImpl {
 				+ getResistance(Damage.Type.RADIATION, false)/2
 				+ getResistance(Damage.Type.SONIC, false)/2
 				+ getResistance(Damage.Type.PHYSICAL, false)*8 
-				+ getResistance(Damage.Type.STUN, false))* tuneFactor);
+				+ getResistance(Damage.Type.STUN, false));
 				
+		if(score < 0)
+			score = 0;
+		return calculateExperienceWorthFromScore(score);
+	}
 
-				/* automatic skills 
-				+ getSkill("fighting") * 2
-				+ getSkill("martial arts")
-				+ getSkill("controlled melee")
-				+ getSkill("multi hand combat")
-				+ getSkill("single hand combat")
-				+ getSkill("dodge")
-				+ getSkill("parry")
-				+ getSkill("riposte")
-				+ getSkill("find weakness")
-				+ getSkill("brawling")
-				+ getSkill("swords")
-				+ getSkill("daggers")
-				+ getSkill("axes")
-				+ getSkill("bludgeons")
-				+ getSkill("spears")
-				+ getSkill("polearms")
-				+ getSkill("flails")
-				+ getSkill("whips")
-				+ getSkill("shields")
-				+ getSkill("sticky hands")
-				+ getSkill("rolling punches")
-				+ getSkill("iron palm training")
-				+ getSkill("critical")
-				+ getSkill("iron will")) * tuneFactor);	
-				*/
-		
-				if(exp<0) exp = 0;
-				return exp;
-		//return experienceWorth;
+	static long calculateExperienceWorthFromScore(long score) {
+		if(score <= 0)
+			return 0;
+
+		double experience;
+		if(score <= BEAR_SCORE) {
+			experience = PIGEON_EXPERIENCE
+					* Math.pow(score / PIGEON_SCORE, LOW_EXPONENT);
+		} else {
+			experience = BEAR_EXPERIENCE
+					* Math.pow(score / BEAR_SCORE, HIGH_EXPONENT);
+		}
+		return Math.round(applyExperienceSoftCap(experience));
+	}
+
+	static double applyExperienceSoftCap(double experience) {
+		if(experience <= POWER_GOLEM_EXPERIENCE)
+			return experience;
+		if(experience >= MAX_EXPERIENCE)
+			return MAX_EXPERIENCE;
+
+		double progress = (experience - POWER_GOLEM_EXPERIENCE)
+				/ (MAX_EXPERIENCE - POWER_GOLEM_EXPERIENCE);
+		double easedProgress = progress + progress * progress
+				- progress * progress * progress;
+		return POWER_GOLEM_EXPERIENCE
+				+ (MAX_EXPERIENCE - POWER_GOLEM_EXPERIENCE) * easedProgress;
 	}
 	
 	protected void setAggressive(boolean b) {

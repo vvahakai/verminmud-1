@@ -41,5 +41,20 @@ against a separate copy of the game data, pass `-PgameDir=path`. Connect with a
 telnet client to the port in `config` and use the `n` command to create a
 character.
 
+Hot code replacement in VS Code
+-------------------------------
+
+Install the Extension Pack for Java, then start the **VerminMUD (Hot Code
+Replace)** launch configuration with F5. It runs the game under the VS Code
+Java debugger and automatically applies compiled code changes when possible.
+Stop any server already using the same game data before launching this
+configuration.
+
+The JVM's built-in Hot Code Replace supports method-body changes, but not
+structural changes such as adding fields or methods, changing method
+signatures, or changing class hierarchies. Those changes still require a
+restart. This is a free development workflow; it does not add a runtime
+dependency or affect normal Gradle launches.
+
 The legacy browser client depended on a Java applet and is no longer supported.
 
