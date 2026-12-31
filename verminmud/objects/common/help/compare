@@ -1,0 +1,14 @@
+Help on: compare
+
+Usage:
+
+compare <weapon 1> and <weapon 2>
+compare <armour 1> and <armour 2>
+
+Compare items in your inventory or equipment, or on the ground. Weapons
+are compared by damage per hit, damage types, weapon type, base speed, and
+parry value. Higher damage, speed, and parry values are generally better.
+Actual performance also depends on the wielder, target, and combat rolls.
+
+Compares armour by its protection ratings against crushing, piercing,
+chopping, and slashing damage. Ratings are capped at 100 in combat.

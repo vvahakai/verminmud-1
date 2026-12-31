@@ -59,7 +59,7 @@ public class DefaultWearableImpl extends DefaultItemImpl implements Wearable {
 	}
 
 	public int getArmourValue(Damage.Type damageType) {
-		if(damageTypeModifiers.containsKey(damageType)) {
+		if(damageTypeModifiers != null && damageTypeModifiers.containsKey(damageType)) {
 			return armourValue * (100 + damageTypeModifiers.get(damageType)) / 100;
 		}
 		else

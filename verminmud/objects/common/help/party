@@ -23,6 +23,7 @@ say <message>      Say something in the party channel.
 follow             Toggle leader following on/off.
 shares             List party share information.
 kills              List the most recent kills of your party.
+effects            Show active spell effects for party members.
 place              Show party combat places.
 place <row> <col>  Set your own combat place.
 dice               Roll a dice for all members.

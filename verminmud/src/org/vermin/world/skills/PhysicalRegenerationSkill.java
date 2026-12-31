@@ -46,9 +46,13 @@ public class PhysicalRegenerationSkill extends BaseSkill {
    public String getName() {
 	   return "PhysicalRegeneration";
    }
-	   private class HpRegenModifier implements Modifier, Tickable {
+	   private class HpRegenModifier implements Modifier, Tickable, ActiveSpellEffect {
 		   private int ticks;
 		   private int amount;
+		   public String getEffectName() { return "Physical Regeneration"; }
+		   public String getEffectAbbreviation() { return "PRG"; }
+		   public Tick getDurationQueue() { return Tick.REGEN; }
+		   public int getRemainingTicks() { return ticks; }
 		   public boolean isActive() {
 			   return ticks > 0;
 		   }

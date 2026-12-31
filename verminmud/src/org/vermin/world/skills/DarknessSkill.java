@@ -50,10 +50,15 @@ public class DarknessSkill extends BaseSkill {
 		
 	}
 	
-	private static class DarknessModifier implements Modifier, Tickable {
+	private static class DarknessModifier implements Modifier, Tickable, ActiveSpellEffect {
 		
 		private int ticks;
 		private Living bearer;
+
+		public String getEffectName() { return "Darkness"; }
+		public String getEffectAbbreviation() { return "DRK"; }
+		public Tick getDurationQueue() { return Tick.REGEN; }
+		public int getRemainingTicks() { return ticks; }
 		
 		DarknessModifier(int t, Living bearer) {
 			this.bearer = bearer;

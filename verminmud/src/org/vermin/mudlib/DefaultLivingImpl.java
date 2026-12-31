@@ -16,6 +16,7 @@ import java.util.Iterator;
 import java.util.EnumMap;
 import java.util.EnumSet;
 import java.util.regex.Matcher;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 import org.vermin.driver.*;
 
@@ -29,6 +30,8 @@ import org.vermin.util.Arrays;
 import org.vermin.util.Functional;
 
 public class DefaultLivingImpl extends DefaultObjectImpl implements Living {
+
+    private transient volatile CopyOnWriteArrayList<ActiveSpellEffect> activeSpellEffects;
     
     /* Current room */
     //protected transient Room currentRoom;
@@ -1449,6 +1452,38 @@ public class DefaultLivingImpl extends DefaultObjectImpl implements Living {
     public Party getParty() {
         return party;
     }
+
+    public List<ActiveSpellEffect> getActiveSpellEffects() {
+        CopyOnWriteArrayList<ActiveSpellEffect> effects = activeSpellEffects;
+        if(effects == null)
+            return new ArrayList<ActiveSpellEffect>();
+
+        List<ActiveSpellEffect> active = new ArrayList<ActiveSpellEffect>();
+        for(ActiveSpellEffect effect : effects) {
+            if(effect.isActive())
+                active.add(effect);
+            else
+                effects.remove(effect);
+        }
+        return active;
+    }
+
+    private void trackActiveSpellEffect(ActiveSpellEffect effect) {
+        if(!effect.isActive())
+            return;
+
+        CopyOnWriteArrayList<ActiveSpellEffect> effects = activeSpellEffects;
+        if(effects == null) {
+            synchronized(this) {
+                effects = activeSpellEffects;
+                if(effects == null) {
+                    effects = new CopyOnWriteArrayList<ActiveSpellEffect>();
+                    activeSpellEffects = effects;
+                }
+            }
+        }
+        effects.addIfAbsent(effect);
+    }
     
     public boolean isBlocking(String dir) {
         return false;
@@ -1569,6 +1604,9 @@ public class DefaultLivingImpl extends DefaultObjectImpl implements Living {
             
         default: super.addModifier(m);
         }
+
+        if(m instanceof ActiveSpellEffect)
+            trackActiveSpellEffect((ActiveSpellEffect)m);
     }
     
     public void addAffliction(Affliction a) {
@@ -1649,6 +1687,8 @@ public class DefaultLivingImpl extends DefaultObjectImpl implements Living {
         if(propertyProvider == null)
             propertyProvider = new DefaultCompositePropertyProvider<LivingProperty>();
         propertyProvider.addProvider(provider);
+        if(provider instanceof ActiveSpellEffect)
+            trackActiveSpellEffect((ActiveSpellEffect)provider);
     }
     
     public void removeProvider(PropertyProvider<LivingProperty> provider) {

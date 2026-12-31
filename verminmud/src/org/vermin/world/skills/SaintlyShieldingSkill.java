@@ -4,6 +4,7 @@ import org.vermin.driver.Driver;
 import org.vermin.driver.Queue;
 import org.vermin.driver.Tickable;
 import org.vermin.mudlib.Dice;
+import org.vermin.mudlib.ActiveSpellEffect;
 import org.vermin.mudlib.Living;
 import org.vermin.mudlib.MObject;
 import org.vermin.mudlib.Modifier;
@@ -62,10 +63,15 @@ public class SaintlyShieldingSkill extends BaseSkill {
 		return hasLivingTarget(who, target) && isTargetInRoom(who, target);
 	}
 	
-	private class SaintlyShieldingModifier implements Modifier, Tickable {
+	private class SaintlyShieldingModifier implements Modifier, Tickable, ActiveSpellEffect {
 		private int ticks;
 		private int amount;
 		private Living caster;
+
+		public String getEffectName() { return "Saintly Shielding"; }
+		public String getEffectAbbreviation() { return "SSH"; }
+		public Tick getDurationQueue() { return Tick.BATTLE; }
+		public int getRemainingTicks() { return ticks; }
 		
 		public void deActivate() {
 			ticks = 0;	

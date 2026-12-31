@@ -5,20 +5,21 @@ package org.vermin.world.skills;
 
 import org.vermin.mudlib.SkillType;
 import org.vermin.mudlib.SkillUsageContext;
+import org.vermin.mudlib.ActiveSpellEffect;
 import org.vermin.mudlib.skills.BaseSkill;
 
 import org.vermin.driver.AbstractPropertyProvider;
-import org.vermin.driver.PropertyProvider;
+import org.vermin.driver.Driver;
+import org.vermin.driver.Queue;
+import org.vermin.driver.Tickable;
 import org.vermin.mudlib.Dice;
 import org.vermin.mudlib.Living;
 import org.vermin.mudlib.LivingProperty;
 import org.vermin.mudlib.SkillTypes;
 import org.vermin.mudlib.Tick;
-import org.vermin.mudlib.World;
 
 /**
- * Hover spell provides the HOVER LivingProperty for the target
- * for 600 regen ticks.
+ * Night vision spell provides the INFRAVISION LivingProperty temporarily.
  */
 public class NightVision extends BaseSkill {
 
@@ -37,19 +38,41 @@ public class NightVision extends BaseSkill {
 				((Living)suc.getTarget()).notice("You feel a flash behind your eyes, and your night vision improves.");
 			}
 			
-			final PropertyProvider<LivingProperty> provider = new AbstractPropertyProvider<LivingProperty>(){
-				public boolean provides(LivingProperty property) {
-					return property==LivingProperty.INFRAVISION;
-				}
-			};
 			final Living target = (Living)suc.getTarget();
+			NightVisionEffect provider = new NightVisionEffect(target, s);
 			
 			target.addProvider(provider);
-			World.withDelay(Tick.REGEN, s, new Runnable(){
-				public void run() {
-					target.removeProvider(provider);
-					target.notice("You feel a dark flash behind your eyes, and your vision darkens to normal.");
-				}});
+			Driver.getInstance().getTickService().addTick(provider, Tick.REGEN);
+		}
+	}
+
+	private static class NightVisionEffect extends AbstractPropertyProvider<LivingProperty>
+			implements ActiveSpellEffect, Tickable {
+		private final Living target;
+		private int ticks;
+
+		NightVisionEffect(Living target, int ticks) {
+			this.target = target;
+			this.ticks = ticks;
+		}
+
+		public boolean provides(LivingProperty property) {
+			return property == LivingProperty.INFRAVISION;
+		}
+
+		public String getEffectName() { return "Night Vision"; }
+		public String getEffectAbbreviation() { return "NV"; }
+		public Tick getDurationQueue() { return Tick.REGEN; }
+		public int getRemainingTicks() { return ticks; }
+		public boolean isActive() { return ticks > 0; }
+
+		public boolean tick(Queue queue) {
+			ticks--;
+			if(!isActive()) {
+				target.removeProvider(this);
+				target.notice("You feel a dark flash behind your eyes, and your vision darkens to normal.");
+			}
+			return isActive();
 		}
 	}
 

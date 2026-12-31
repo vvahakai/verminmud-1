@@ -1,0 +1,10 @@
+Report ID: bc95e1aa-20e4-4ff9-ac9c-3ce99c79f6bf
+Type: feature request
+Status: Implemented
+Submitted (UTC): 2026-12-31T15:08:10.979000700Z
+Player: Aenarion
+Room: Vermin city street. (ID: city:1,0,0)
+Target: none
+Item: none
+Description:
+add commands effects and party effects which show spell effects on you with the time remaining on them (or "for now" if unknown etc). the party version should show as a grid with player names down the left and effects in columns (probably needs abbreviations of effect names to make the columns small enough for multiple effects), per player column values should show the time remaining or X for permanent/for now effects

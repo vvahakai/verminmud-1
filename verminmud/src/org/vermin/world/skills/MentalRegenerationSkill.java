@@ -46,9 +46,13 @@ public class MentalRegenerationSkill extends BaseSkill {
    public String getName() {
 	   return "MentalRegeneration";
    }
-	   private class SpRegenModifier implements Modifier, Tickable {
+	   private class SpRegenModifier implements Modifier, Tickable, ActiveSpellEffect {
 		   private int ticks;
 		   private int amount;
+		   public String getEffectName() { return "Mental Regeneration"; }
+		   public String getEffectAbbreviation() { return "MRG"; }
+		   public Tick getDurationQueue() { return Tick.REGEN; }
+		   public int getRemainingTicks() { return ticks; }
 		   public boolean isActive() {
 			   return ticks > 0;
 		   }

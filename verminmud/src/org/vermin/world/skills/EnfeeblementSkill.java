@@ -7,10 +7,15 @@ public class EnfeeblementSkill extends BaseSkill {
 
 	protected SkillType[] skillTypes = new SkillType[] { SkillTypes.OFFENSIVE, SkillTypes.LOCAL };
 	
-	private class EnfeeblementModifier implements Modifier, Tickable { 
+	private class EnfeeblementModifier implements Modifier, Tickable, ActiveSpellEffect {
 		   private int ticks;
 		   private Living caster;
 		   private int strength;
+
+		public String getEffectName() { return "Enfeeblement"; }
+		public String getEffectAbbreviation() { return "ENF"; }
+		public Tick getDurationQueue() { return Tick.BATTLE; }
+		public int getRemainingTicks() { return ticks; }
 
 		public Object[] getArguments() {
 			return new Object[] { Stat.PHYS_DEX };

@@ -6,6 +6,7 @@ import org.vermin.driver.Driver;
 import org.vermin.driver.Queue;
 import org.vermin.driver.Tickable;
 import org.vermin.mudlib.Dice;
+import org.vermin.mudlib.ActiveSpellEffect;
 import org.vermin.mudlib.Living;
 import org.vermin.mudlib.MObject;
 import org.vermin.mudlib.Modifier;
@@ -23,11 +24,16 @@ public class ForgetSkill extends BaseSkill {
 
 	protected SkillType[] skillTypes = new SkillType[] { SkillTypes.OFFENSIVE, SkillTypes.LOCAL };
 	
-	private class ForgetModifier implements Modifier, Tickable {
+	private class ForgetModifier implements Modifier, Tickable, ActiveSpellEffect {
 		private int ticks;
 		private Living caster;
 		private int strength;
 		private String skill;
+
+		public String getEffectName() { return "Forget"; }
+		public String getEffectAbbreviation() { return "FOR"; }
+		public Tick getDurationQueue() { return Tick.REGEN; }
+		public int getRemainingTicks() { return ticks; }
 
 		public Object[] getArguments() {
 			return new String[] { skill };

@@ -627,6 +627,10 @@ public class DummyLiving implements Player {
 		return null;
 	}
 
+	public java.util.List<ActiveSpellEffect> getActiveSpellEffects() {
+		return java.util.Collections.emptyList();
+	}
+
 	public void setParty(Party pi) {
 		
 

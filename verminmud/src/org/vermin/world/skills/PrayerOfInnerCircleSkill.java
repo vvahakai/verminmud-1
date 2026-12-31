@@ -46,9 +46,13 @@ public class PrayerOfInnerCircleSkill extends BaseSkill {
    public String getName() {
 	   return "prayer of inner circle";
    }
-	   private class MaxHpModifier implements Modifier, Tickable {
+	   private class MaxHpModifier implements Modifier, Tickable, ActiveSpellEffect {
 		   private int ticks;
 		   private int amount;
+		   public String getEffectName() { return "Prayer of Inner Circle"; }
+		   public String getEffectAbbreviation() { return "PIC"; }
+		   public Tick getDurationQueue() { return Tick.REGEN; }
+		   public int getRemainingTicks() { return ticks; }
 		   public boolean isActive() {
 			   return ticks > 0;
 		   }

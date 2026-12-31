@@ -1,0 +1,12 @@
+effects
+-------
+Show your active spell effects and their remaining duration.
+
+Durations are shown in battle rounds (about 4 seconds each) or regen ticks
+(about 10 seconds each). Effects with an unknown or indefinite duration show
+"for now".
+
+Use `party effects' to see active spell effects for all party members.
+The party grid includes an abbreviation key; B and R mark battle rounds and
+regen ticks, T marks another tick type, X means "for now", and - means the
+member does not have that effect.

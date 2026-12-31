@@ -83,6 +83,8 @@
  "reply": (object "org.vermin.mudlib.commands.Tell")
  "bug": (object "org.vermin.mudlib.commands.BugCommand")
  "feature": (object "org.vermin.mudlib.commands.FeatureCommand")
+ "compare": (object "org.vermin.mudlib.commands.CompareCommand")
+ "effects": (object "org.vermin.mudlib.commands.EffectsCommand")
  "lock": (object "org.vermin.world.commands.LockCommand")
  "unlock": (object "org.vermin.world.commands.UnlockCommand")
  "who": (object "org.vermin.mudlib.commands.WhoCommand")

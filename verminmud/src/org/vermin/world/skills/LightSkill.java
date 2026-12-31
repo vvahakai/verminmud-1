@@ -50,10 +50,15 @@ public class LightSkill extends BaseSkill {
 		
 	}
 	
-	public static class LightModifier implements Modifier, Tickable {
+	public static class LightModifier implements Modifier, Tickable, ActiveSpellEffect {
 		
 		private int ticks;
 		private Living enlightened;
+
+		public String getEffectName() { return "Light"; }
+		public String getEffectAbbreviation() { return "LGT"; }
+		public Tick getDurationQueue() { return Tick.REGEN; }
+		public int getRemainingTicks() { return ticks; }
 		
 		public LightModifier() {}
 		

@@ -7,6 +7,7 @@
 */
 
 package org.vermin.mudlib;
+import java.util.List;
 import org.vermin.driver.*;
 import org.vermin.util.Functional;
 
@@ -646,6 +647,11 @@ public interface Living
 	 * @return a <code>Party</code> instance or null
 	 */
 	public Party getParty();
+
+	/**
+	 * Returns the active spell effects currently tracked on this living.
+	 */
+	public List<ActiveSpellEffect> getActiveSpellEffects();
 
 	/**
 	 * Set the party of this creature.

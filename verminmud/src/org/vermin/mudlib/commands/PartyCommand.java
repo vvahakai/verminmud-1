@@ -36,6 +36,7 @@ public class PartyCommand extends RegexCommand {
 				"party leave => leave(actor)",
 				"party follow => toggleFollow(actor)",
 				"party leader (.+) => setLeader(actor, living 1)",
+				"party effects => showEffects(actor)",
 				"party shares => showShares(actor)",
 				"party kills => showKills(actor)",
 				"party kick (.+) => kick(actor, living 1)",
@@ -53,6 +54,14 @@ public class PartyCommand extends RegexCommand {
 
 	public void usage(Living actor) {
 		actor.notice("See `help party' for a list of party commands.");
+	}
+
+	public void showEffects(Living actor) {
+		Party party = actor.getParty();
+		if(!checkParty(party, actor))
+			return;
+
+		actor.notice(EffectsCommand.formatPartyEffects(party.membersInJoinOrder()));
 	}
 
 	public void report(Living actor) {

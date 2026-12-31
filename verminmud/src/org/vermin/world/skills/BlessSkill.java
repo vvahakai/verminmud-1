@@ -43,10 +43,14 @@ public class BlessSkill extends BaseSkill {
    public String getName() {
 	   return "bless";
    }
-	   private class SkillModifier implements Modifier, Tickable {
+	   private class SkillModifier implements Modifier, Tickable, ActiveSpellEffect {
 		   private int ticks;
 		   private int amount;
 			private String skill;
+		   public String getEffectName() { return "Bless"; }
+		   public String getEffectAbbreviation() { return "BLS"; }
+		   public Tick getDurationQueue() { return Tick.REGEN; }
+		   public int getRemainingTicks() { return ticks; }
 		   public boolean isActive() {
 			   return ticks > 0;
 		   }

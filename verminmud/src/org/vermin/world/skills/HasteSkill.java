@@ -7,12 +7,17 @@ public class HasteSkill extends BaseSkill {
 
 	protected SkillType[] skillTypes = new SkillType[] { SkillTypes.LOCAL };
 	
-	private class HasteModifier implements Modifier, Tickable { 
+	private class HasteModifier implements Modifier, Tickable, ActiveSpellEffect {
 		private int ticks;
 		private Living caster;
 		private Living target;
 		private int strength;
 		private Stat stat;
+
+		public String getEffectName() { return "Haste"; }
+		public String getEffectAbbreviation() { return "HST"; }
+		public Tick getDurationQueue() { return Tick.BATTLE; }
+		public int getRemainingTicks() { return ticks; }
 
 		public boolean isActive() {
 			return ticks > 0;
